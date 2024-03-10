@@ -461,9 +461,9 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
 
         SimpleActionBarMenu menu = simpleActionBar.createMenu();
         mapTypeButton = menu.addItem(0, R.drawable.msg_map_type);
-        mapTypeButton.addSubItem(map_list_menu_map, R.drawable.msg_map, getString(R.string.Map));
-        mapTypeButton.addSubItem(map_list_menu_satellite, R.drawable.msg_satellite, getString(R.string.Satellite));
-        mapTypeButton.addSubItem(map_list_menu_hybrid, R.drawable.msg_hybrid, getString(R.string.Hybrid));
+        mapTypeButton.addSubItem(map_list_menu_map, R.drawable.msg_map, "OpenStreetMap");
+        mapTypeButton.addSubItem(map_list_menu_satellite, R.drawable.msg_satellite, "Wikimedia");
+        mapTypeButton.addSubItem(map_list_menu_hybrid, R.drawable.msg_hybrid, "CARTO Dark");
         mapTypeButton.setContentDescription(getString(R.string.AccDescrMoreOptions));
         if (chatLocation != null) {
             simpleActionBar.setTitle(getString(R.string.ChatLocation));
