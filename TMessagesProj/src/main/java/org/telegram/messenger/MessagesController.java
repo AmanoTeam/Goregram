@@ -525,7 +525,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public String mapKey;
     public int maxMessageLength;
     public int getMaxMessageLength() {
-        return getUserConfig().isPremium() ? config.messageLengthLimitPremium.get() : config.messageLengthLimitDefault.get();
+        return getUserConfig().isReallyPremium() ? config.messageLengthLimitPremium.get() : config.messageLengthLimitDefault.get();
     }
     public int maxCaptionLength;
     public boolean blockedCountry;
@@ -737,19 +737,19 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public int getCaptionMaxLengthLimit() {
-        return getUserConfig().isPremium() ? config.captionLengthLimitPremium.get() : config.captionLengthLimitDefault.get();
+        return getUserConfig().isReallyPremium() ? config.captionLengthLimitPremium.get() : config.captionLengthLimitDefault.get();
     }
 
     public int getAboutLimit() {
-        return getUserConfig().isPremium() ? config.aboutLengthLimitPremium.get() : config.aboutLengthLimitDefault.get();
+        return getUserConfig().isReallyPremium() ? config.aboutLengthLimitPremium.get() : config.aboutLengthLimitDefault.get();
     }
 
     public int getMaxUserReactionsCount() {
-        return getUserConfig().isPremium() ? config.reactionsUserMaxPremium.get() : config.reactionsUserMaxDefault.get();
+        return getUserConfig().isReallyPremium() ? config.reactionsUserMaxPremium.get() : config.reactionsUserMaxDefault.get();
     }
 
     public int getChatReactionsCount() {
-        return getUserConfig().isPremium() ? config.reactionsInChatMax.get() : 1;
+        return getUserConfig().isReallyPremium() ? config.reactionsInChatMax.get() : 1;
     }
 
     public int getChatMaxUniqReactions(long dialogId) {
@@ -4310,7 +4310,7 @@ public class MessagesController extends BaseController implements NotificationCe
         } else if (id == NotificationCenter.currentUserPremiumStatusChanged) {
             loadAppConfig(false);
             getContactsController().reloadContactsStatusesMaybe(true);
-            if (storyQualityFull && !getUserConfig().isPremium() || getUserConfig().isPremium()) {
+            if (storyQualityFull && !getUserConfig().isReallyPremium() || getUserConfig().isReallyPremium()) {
                 getNotificationCenter().postNotificationName(NotificationCenter.storyQualityUpdate);
             }
         }
@@ -21968,7 +21968,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public boolean storiesEnabled() {
         switch (storiesPosting) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isReallyPremium();
             case "enabled":
                 return true;
             default:
@@ -21985,7 +21985,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public boolean richEditorAllowed() {
         switch (config.richMessagePosting.get()) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isReallyPremium();
             case "enabled":
                 return true;
             default:
@@ -22000,7 +22000,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (v == null) return false;
         switch (v) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isReallyPremium();
             case "enabled":
                 return true;
             default:
@@ -22020,7 +22020,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (v == null) return false;
         switch (v) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isReallyPremium();
             case "enabled":
                 return true;
             default:
@@ -22032,7 +22032,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public boolean storyEntitiesAllowed() {
         switch (config.storiesEntities.get()) {
             case "premium":
-                return getUserConfig().isPremium();
+                return getUserConfig().isReallyPremium();
             case "enabled":
                 return true;
             default:
@@ -22541,7 +22541,7 @@ public class MessagesController extends BaseController implements NotificationCe
         return isUserContactBlocked(userId, false);
     }
     public TL_account.RequirementToContact isUserContactBlocked(long userId, boolean cache) {
-        if (getUserConfig().isPremium() || getUserConfig().getClientUserId() == userId) {
+        if (getUserConfig().isReallyPremium() || getUserConfig().getClientUserId() == userId) {
             return null;
         }
         TL_account.RequirementToContact cached = cachedIsUserContactBlocked.get(userId);

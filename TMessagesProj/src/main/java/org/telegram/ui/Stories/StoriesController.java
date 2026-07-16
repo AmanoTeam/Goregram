@@ -2295,7 +2295,7 @@ public class StoriesController {
             }
             TLObject req;
 
-            final int captionLimit = UserConfig.getInstance(currentAccount).isPremium() ? MessagesController.getInstance(currentAccount).config.storyCaptionLengthLimitPremium.get() : MessagesController.getInstance(currentAccount).config.storyCaptionLengthLimitDefault.get();
+            final int captionLimit = UserConfig.getInstance(currentAccount).isReallyPremium() ? MessagesController.getInstance(currentAccount).config.storyCaptionLengthLimitPremium.get() : MessagesController.getInstance(currentAccount).config.storyCaptionLengthLimitDefault.get();
             if (edit) {
                 if (entry.botId != 0) {
                     TL_bots.editPreviewMedia editPreviewMedia = new TL_bots.editPreviewMedia();
@@ -4520,7 +4520,7 @@ public class StoriesController {
     private StoryLimit storyLimitCached;
 
     public StoryLimit checkStoryLimit() {
-        final int countLimit = UserConfig.getInstance(currentAccount).isPremium() ?
+        final int countLimit = UserConfig.getInstance(currentAccount).isReallyPremium() ?
             MessagesController.getInstance(currentAccount).config.storyExpiringLimitPremium.get() :
             MessagesController.getInstance(currentAccount).config.storyExpiringLimitDefault.get();
 

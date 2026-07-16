@@ -2092,7 +2092,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
                             widgetsCount++;
                         }
                     }
-                    if (widgetsCount >= MessagesController.getInstance(currentAccount).config.storiesSuggestedReactionsLimitDefault.get() && !UserConfig.getInstance(currentAccount).isPremium()) {
+                    if (widgetsCount >= MessagesController.getInstance(currentAccount).config.storiesSuggestedReactionsLimitDefault.get() && !UserConfig.getInstance(currentAccount).isReallyPremium()) {
                         showPremiumBulletin(LocaleController.formatPluralString("StoryPremiumWidgets2", MessagesController.getInstance(currentAccount).config.storiesSuggestedReactionsLimitPremium.get()));
                         return false;
                     }
@@ -2168,7 +2168,7 @@ public class PaintView extends SizeNotifierFrameLayoutPhoto implements IPhotoPai
                 appearAnimation(reactionWidget);
                 return true;
             } else if (widgetId == EmojiBottomSheet.WIDGET_LINK) {
-                if (!UserConfig.getInstance(currentAccount).isPremium()) {
+                if (!UserConfig.getInstance(currentAccount).isReallyPremium()) {
                     try {
                         alert.container.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     } catch (Exception ignored) {}

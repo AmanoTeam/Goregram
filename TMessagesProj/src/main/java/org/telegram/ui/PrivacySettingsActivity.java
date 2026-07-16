@@ -755,7 +755,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
         forwardsRow = rowCount++;
         callsRow = rowCount++;
         groupsDetailRow = -1;
-        if (!getMessagesController().premiumFeaturesBlocked() || getUserConfig().isPremium()) {
+        if (!getMessagesController().premiumFeaturesBlocked() || getUserConfig().isReallyPremium()) {
             voicesRow = rowCount++;
             noncontactsRow = rowCount++;
         } else {
@@ -769,7 +769,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
         groupsRow = rowCount++;
         privacyShadowRow = rowCount++;
 
-        if (getMessagesController().config.autoarchiveAvailable.get() || getUserConfig().isPremium()) {
+        if (getMessagesController().config.autoarchiveAvailable.get() || getUserConfig().isReallyPremium()) {
             newChatsHeaderRow = rowCount++;
             newChatsRow = rowCount++;
             newChatsSectionRow = rowCount++;
@@ -1185,7 +1185,7 @@ public class PrivacySettingsActivity extends BaseFragment implements Notificatio
                         if (getContactsController().getLoadingPrivacyInfo(ContactsController.PRIVACY_RULES_TYPE_VOICE_MESSAGES)) {
                             showLoading = true;
                             loadingLen = 30;
-                        } else if (!getUserConfig().isPremium()) {
+                        } else if (!getUserConfig().isReallyPremium()) {
                             value = getString(R.string.P2PEverybody);
                         } else {
                             value = formatRulesString(getAccountInstance(), ContactsController.PRIVACY_RULES_TYPE_VOICE_MESSAGES);
