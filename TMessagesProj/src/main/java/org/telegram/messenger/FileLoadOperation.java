@@ -299,15 +299,9 @@ public class FileLoadOperation {
     }
 
     private void updateParams() {
-        if ((preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get()) && !forceSmallChunk) {
-            downloadChunkSizeBig = 1024 * 512;
-            maxDownloadRequests = 8;
-            maxDownloadRequestsBig = 8;
-        } else {
-            downloadChunkSizeBig = 1024 * 128;
-            maxDownloadRequests = 4;
-            maxDownloadRequestsBig = 4;
-        }
+        downloadChunkSizeBig = 1024 * 1024;
+        maxDownloadRequests = 12;
+        maxDownloadRequestsBig = 12;
         if (isStory) {
             // On slow connections the first part of a visible story arrives sooner when parts are small.
             downloadChunkSizeBig = 1024 * 128;
