@@ -23,7 +23,7 @@ android {
     compileSdk 36
     buildToolsVersion '36.0.0'
 
-    defaultConfig.applicationId = APP_PACKAGE
+    defaultConfig.applicationId = "com.amanoteam.flonne"
 
 
     lint {
@@ -52,7 +52,6 @@ android {
         debug {
             debuggable true
             jniDebuggable true
-            applicationIdSuffix ".beta"
             minifyEnabled false
             shrinkResources false
             multiDexEnabled true
@@ -63,7 +62,6 @@ android {
         standalone {
             debuggable false
             jniDebuggable false
-            applicationIdSuffix ".web"
             minifyEnabled true
             shrinkResources true
             multiDexEnabled true
