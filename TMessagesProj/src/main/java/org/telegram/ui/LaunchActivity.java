@@ -239,6 +239,7 @@ import org.telegram.ui.Wallet.WalletSendSelectSender;
 import org.telegram.ui.bots.BotWebViewAttachedSheet;
 import org.telegram.ui.bots.BotWebViewSheet;
 import org.telegram.ui.bots.WebViewRequestProps;
+import tw.nekomimi.nekogram.helpers.MonetHelper;
 
 import java.io.BufferedReader;
 import java.io.File;
@@ -420,6 +421,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         if (BuildVars.DEBUG_VERSION || BuildVars.DEBUG_PRIVATE_VERSION) {
             registerDebugThemeReceiver();
         }
+        MonetHelper.registerReceiver(this);
         if (!UserConfig.getInstance(currentAccount).isClientActivated()) {
             Intent intent = getIntent();
             boolean isProxy = false;
@@ -7050,6 +7052,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             unregisterReceiver(debugThemeReceiver);
             debugThemeReceiver = null;
         }
+        MonetHelper.unregisterReceiver(this);
 
         if (activeInstanceCount == 0) {
             onDestroyStaticResources();
