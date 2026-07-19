@@ -177,7 +177,8 @@ final class FloatingHost {
     }
 
     private boolean shouldUseOverlay() {
-        return !isRound && content.isOverlayAllowed() && PipEnvironment.canDrawOverlays(activity);
+        // [TF] the platform PiP takes over outside the app when it is available
+        return !isRound && content.isOverlayAllowed() && PipEnvironment.canDrawOverlays(activity) && !PipEnvironment.canUseSystemPip(activity);
     }
 
     static float getCornerRadius() {

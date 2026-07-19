@@ -131,7 +131,8 @@ final class SystemHost {
      * floating window with the highest priority, the most recent on a tie.
      */
     private @Nullable PipSession findCandidate() {
-        if (!PipEnvironment.canUseSystemPip(activity) || PipEnvironment.canDrawOverlays(activity)) {
+        // [TF] prefer the platform PiP whenever it is available, even with the overlay permission
+        if (!PipEnvironment.canUseSystemPip(activity)) {
             return null;
         }
         final ArrayList<PipSession> sessions = coordinator.getSessions();
