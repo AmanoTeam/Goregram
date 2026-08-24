@@ -10,9 +10,6 @@ idea {
             file('jni/td'),
             file('jni/third_party/absl'),
             file('jni/third_party/boringssl'),
-            file('jni/third_party/dav1d'),
-            file('jni/third_party/ffmpeg'),
-            file('jni/third_party/libvpx'),
             file('jni/third_party/libyuv'),
             file('jni/third_party/openh264'),
             file('jni/third_party/libsrtp'),
@@ -21,8 +18,9 @@ idea {
             file('jni/third_party/libprisma'),
             file('jni/third_party/boost-regex'),
             file('jni/tgcalls'),
-            file('jni/tlottie'),
             file('jni/voip/webrtc'),
+            file('jni/ffmpeg'),
+            file('jni/rlottie'),
             file('jni/libressl'),
             file('jni/sqlite')
         ]
