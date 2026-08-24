@@ -23,6 +23,7 @@ idea {
             file('jni/tgcalls'),
             file('jni/tlottie'),
             file('jni/voip/webrtc'),
+            file('jni/libressl'),
             file('jni/sqlite')
         ]
     }
