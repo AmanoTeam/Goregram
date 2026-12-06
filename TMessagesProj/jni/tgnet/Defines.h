@@ -9,6 +9,8 @@
 #ifndef DEFINES_H
 #define DEFINES_H
 
+#include <memory>
+#include <cstring>
 #include <functional>
 #include <list>
 #include <limits.h>
@@ -28,7 +30,7 @@
 #define DOWNLOAD_CONNECTIONS_COUNT 8
 #define UPLOAD_CONNECTIONS_COUNT 8
 #define CONNECTION_BACKGROUND_KEEP_TIME 10000
-#define MAX_ACCOUNT_COUNT 5
+#define MAX_ACCOUNT_COUNT 17
 #define USE_DELEGATE_HOST_RESOLVE
 
 #define USE_IPV4_ONLY 0
