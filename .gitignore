@@ -25,3 +25,8 @@ TMessagesProj/jni/libressl/openbsd/
 TMessagesProj/jni/tde2e/x86*
 TMessagesProj/jni/tde2e/arm*
 TMessagesProj/jni/tdlib/build/
+
+# [TF] native dependencies built from source by TMessagesProj/jni/build.sh
+TMessagesProj/jni/prebuild/lib/
+TMessagesProj/jni/prebuild/build/
+TMessagesProj/jni/prebuild/pkgconfig/

@@ -7,9 +7,9 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_CXX_FLAGS "-DANDROID -g")
 set(CMAKE_C_FLAGS "-w -std=c11 -DANDROID -D_LARGEFILE_SOURCE=1 -g -Wno-error=implicit-function-declaration")
 set(CMAKE_ASM_FLAGS "${CFLAGS} -x assembler-with-cpp")
-set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -ffunction-sections -fdata-sections -fvisibility=hidden -flto=full")
-set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -ffunction-sections -fdata-sections -fvisibility=hidden -fvisibility-inlines-hidden -flto=full")
-set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -flto=full -Wl,--gc-sections -Wl,--icf=safe -Wl,-Bsymbolic")
+set(CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -ffunction-sections -fdata-sections -fvisibility=hidden")
+set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -ffunction-sections -fdata-sections -fvisibility=hidden -fvisibility-inlines-hidden")
+set(CMAKE_SHARED_LINKER_FLAGS "${CMAKE_SHARED_LINKER_FLAGS} -Wl,--gc-sections -Wl,--icf=safe -Wl,-Bsymbolic")
 
 if (${ANDROID_ABI} STREQUAL "armeabi-v7a" OR ${ANDROID_ABI} STREQUAL "arm64-v8a")
     enable_language(ASM)
@@ -84,12 +84,7 @@ set_target_properties(crypto PROPERTIES IMPORTED_LOCATION ${CMAKE_HOME_DIRECTORY
 add_library(ssl STATIC IMPORTED)
 set_target_properties(ssl PROPERTIES IMPORTED_LOCATION ${CMAKE_HOME_DIRECTORY}/prebuild/lib/${ANDROID_ABI}/libssl.a)
 
-
-#aesige
-#add_library(aesige STATIC openssl/aes_ige.c)
-#target_compile_options(aesige PUBLIC -Wall -frtti -finline-functions -ffast-math -Oz)
-#target_include_directories(aesige PUBLIC third_party/boringssl/include openssl/include)
-#target_link_libraries(aesige crypto)
+# [TF] libssl.a / libcrypto.a are LibreSSL (prebuild/build_libressl.sh), which has AES-IGE itself
 
 
 add_library(libvpx STATIC IMPORTED)
@@ -114,7 +109,6 @@ add_subdirectory(
 
 #tgnet
 add_library(tgnet STATIC
-        openssl/aes_ige.c
         tgnet/ApiScheme.cpp
         tgnet/BuffersStorage.cpp
         tgnet/ByteArray.cpp
@@ -144,8 +138,7 @@ set_target_properties(tgnet PROPERTIES
 target_compile_definitions(tgnet PUBLIC
         HAVE_PTHREAD)
 target_include_directories(tgnet PUBLIC
-        third_party/boringssl/include
-        openssl/include
+        libressl/include
         prebuild/include)
 # Every Rust library as one prebuilt static archive (prebuild/build_rust_bundle.sh): tlottie, tinyasr, tinylid,
 # Wallet Engine (gram-wallet) and the MTProto engine over a single copy of the Rust standard library. The engine runs
@@ -188,6 +181,65 @@ set_property(TARGET sqlite PROPERTY INTERFACE_COMPILE_OPTIONS
         -fno-strict-aliasing -Oz)
 set_property(TARGET sqlite PROPERTY INTERFACE_COMPILE_DEFINITIONS
         NULL=0 SOCKLEN_T=socklen_t LOCALE_NOT_USED ANDROID_NDK DISABLE_IMPORTGL AVOID_TABLES ANDROID_TILE_BASED_DECODE HAVE_STRCHRNUL=0 ANDROID_ARMV6_IDCT)
+
+#rlottie
+add_library(rlottie STATIC
+        rlottie/src/lottie/lottieanimation.cpp
+        rlottie/src/lottie/lottieitem.cpp
+        rlottie/src/lottie/lottiekeypath.cpp
+        rlottie/src/lottie/lottieloader.cpp
+        rlottie/src/lottie/lottiemodel.cpp
+        rlottie/src/lottie/lottieparser.cpp
+        rlottie/src/lottie/lottieproxymodel.cpp
+        rlottie/src/vector/freetype/v_ft_math.cpp
+        rlottie/src/vector/freetype/v_ft_raster.cpp
+        rlottie/src/vector/freetype/v_ft_stroker.cpp
+        rlottie/src/vector/pixman/vregion.cpp
+        rlottie/src/vector/stb/stb_image.cpp
+        rlottie/src/vector/vbezier.cpp
+        rlottie/src/vector/vbitmap.cpp
+        rlottie/src/vector/vbrush.cpp
+        rlottie/src/vector/vcompositionfunctions.cpp
+        rlottie/src/vector/vdasher.cpp
+        rlottie/src/vector/vdebug.cpp
+        rlottie/src/vector/vdrawable.cpp
+        rlottie/src/vector/vdrawhelper.cpp
+        rlottie/src/vector/vdrawhelper_neon.cpp
+        rlottie/src/vector/velapsedtimer.cpp
+        rlottie/src/vector/vimageloader.cpp
+        rlottie/src/vector/vinterpolator.cpp
+        rlottie/src/vector/vmatrix.cpp
+        rlottie/src/vector/vpainter.cpp
+        rlottie/src/vector/vpath.cpp
+        rlottie/src/vector/vpathmesure.cpp
+        rlottie/src/vector/vraster.cpp
+        rlottie/src/vector/vrect.cpp
+        rlottie/src/vector/vrle.cpp)
+target_compile_options(rlottie PUBLIC
+        -Wall -fno-rtti -finline-functions -ffast-math -Oz -fno-unwind-tables -fno-asynchronous-unwind-tables -Wnon-virtual-dtor -Woverloaded-virtual -Wno-unused-parameter -fvisibility=hidden)
+set_target_properties(rlottie PROPERTIES
+        ANDROID_ARM_MODE arm)
+target_compile_definitions(rlottie PUBLIC
+        HAVE_PTHREAD NDEBUG)
+target_include_directories(rlottie PUBLIC
+        ./
+        rlottie/inc
+        rlottie/src/vector/
+        rlottie/src/vector/pixman
+        rlottie/src/vector/freetype
+        rlottie/src/vector/stb)
+
+if (${ANDROID_ABI} STREQUAL "armeabi-v7a")
+    target_compile_definitions(rlottie PUBLIC
+            USE_ARM_NEON)
+    target_sources(rlottie PRIVATE
+            rlottie/src/vector/pixman/pixman-arm-neon-asm.S)
+elseif(${ANDROID_ABI} STREQUAL "arm64-v8a")
+    target_compile_definitions(rlottie PUBLIC
+            USE_ARM_NEON __ARM64_NEON__)
+    target_sources(rlottie PRIVATE
+            rlottie/src/vector/pixman/pixman-arma64-neon-asm.S)
+endif()
 
 #voip
 include(${CMAKE_HOME_DIRECTORY}/voip/CMakeLists.txt)
@@ -266,8 +318,7 @@ target_include_directories(${NATIVE_LIB} PUBLIC
         third_party/xiph/ogg/include
         third_party/libyuv/include
         third_party/absl
-        third_party/boringssl/include
-        openssl/include
+        libressl/include
         prebuild/include/${ANDROID_ABI}
         third_party/ffmpeg
         third_party/libvpx
@@ -275,7 +326,7 @@ target_include_directories(${NATIVE_LIB} PUBLIC
         emoji
         exoplayer/include
         intro
-        tlottie/include
+        rlottie/inc
         tinylid/include
         prebuild/include/tinyasr
         tgcalls/
@@ -293,6 +344,7 @@ target_link_libraries(${NATIVE_LIB}
         tgcalls
         tgcalls_tp
         tgnet
+        rlottie
         prisma
         tgrust
         wallet_engine_jni

@@ -28,9 +28,6 @@
 [submodule "TMessagesProj/jni/third_party/openh264"]
 	path = TMessagesProj/jni/third_party/openh264
 	url = https://github.com/Kartatz/openh264
-[submodule "TMessagesProj/jni/third_party/boringssl"]
-	path = TMessagesProj/jni/third_party/boringssl
-	url = https://github.com/google/boringssl.git
 [submodule "TMessagesProj/jni/td"]
 	path = TMessagesProj/jni/td
 	url = https://github.com/tdlib/td.git
@@ -87,3 +84,6 @@
 [submodule "TMessagesProj/jni/rlottie"]
 	path = TMessagesProj/jni/rlottie
 	url = https://github.com/dkaraush/rlottie.git
+[submodule "TMessagesProj/jni/libressl"]
+	path = TMessagesProj/jni/libressl
+	url = https://github.com/libressl/portable.git

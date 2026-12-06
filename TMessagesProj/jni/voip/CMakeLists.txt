@@ -28,10 +28,12 @@ foreach(shim
     endif()
 endforeach()
 
-#openh264 (prebuilt static library)
-add_library(openh264 STATIC IMPORTED)
-set_target_properties(openh264 PROPERTIES
-        IMPORTED_LOCATION ${CMAKE_HOME_DIRECTORY}/prebuild/lib/${ANDROID_ABI}/libopenh264.a)
+#openh264 ([TF] the Kartatz/openh264 fork has its own CMake build)
+set(BUILD_SHARED_LIBS OFF)
+add_subdirectory(
+        ${CMAKE_HOME_DIRECTORY}/third_party/openh264
+        ${CMAKE_CURRENT_BINARY_DIR}/openh264)
+unset(BUILD_SHARED_LIBS)
 
 #rnnoise
 add_library(rnnoise STATIC
@@ -107,7 +109,7 @@ target_include_directories(srtp PUBLIC
         third_party/libsrtp/config
         third_party/libsrtp/include
         third_party/libsrtp/crypto/include)
-target_include_directories(srtp PRIVATE third_party/boringssl/include)
+target_include_directories(srtp PRIVATE libressl/include)
 
 #sframe (the cisco/sframe submodule at the revision WebRTC M159 pins; WebRTC's RtpSender/RtpReceiver link it).
 #Its headers include <namespace.h>, which its own CMake generates from cmake/namespace.h.in (Chromium ships one
@@ -116,14 +118,14 @@ set(SFRAME_CXX_NAMESPACE sframe)
 configure_file(${CMAKE_HOME_DIRECTORY}/third_party/sframe/cmake/namespace.h.in ${CMAKE_BINARY_DIR}/sframe_generated/namespace.h @ONLY)
 add_library(sframe STATIC
         third_party/sframe/src/crypto.cpp
-        third_party/sframe/src/crypto_boringssl.cpp
+        third_party/sframe/src/crypto_openssl11.cpp
         third_party/sframe/src/header.cpp
         third_party/sframe/src/result.cpp
         third_party/sframe/src/sframe.cpp)
 set_target_properties(sframe PROPERTIES CXX_STANDARD 20 CXX_STANDARD_REQUIRED ON)
-target_compile_definitions(sframe PRIVATE BORINGSSL)
+target_compile_definitions(sframe PRIVATE OPENSSL_1_1) # [TF] LibreSSL
 target_include_directories(sframe PUBLIC ${CMAKE_BINARY_DIR}/sframe_generated third_party/sframe/include)
-target_include_directories(sframe PRIVATE third_party/boringssl/include)
+target_include_directories(sframe PRIVATE libressl/include)
 
 #tgcalls_tp
 add_library(tgcalls_tp STATIC
@@ -172,8 +174,7 @@ target_include_directories(tgcalls PUBLIC
         voip
         tgcalls
         tgcalls/tgcalls
-        third_party/boringssl/include
-        openssl/include
+        libressl/include
         voip/rnnoise/include
         voip/webrtc
         third_party/absl
@@ -271,8 +272,7 @@ target_include_directories(voipandroid PUBLIC
         tgcalls
         tgcalls/tgcalls
         rlottie/src/lottie
-        third_party/boringssl/include
-        openssl/include
+        libressl/include
         voip/webrtc
         voip/webrtc_jni_generated
         voip/webrtc_generated

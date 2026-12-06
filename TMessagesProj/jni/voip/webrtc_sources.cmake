@@ -1042,8 +1042,6 @@ set(WEBRTC_SOURCES
         voip/webrtc/rtc_base/bit_buffer.cc
         voip/webrtc/rtc_base/bitrate_tracker.cc
         voip/webrtc/rtc_base/bitstream_reader.cc
-        voip/webrtc/rtc_base/boringssl_certificate.cc
-        voip/webrtc/rtc_base/boringssl_identity.cc
         voip/webrtc/rtc_base/buffer_queue.cc
         voip/webrtc/rtc_base/byte_buffer.cc
         voip/webrtc/rtc_base/callback_list.cc
