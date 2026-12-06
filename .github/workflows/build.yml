@@ -32,7 +32,13 @@ jobs:
           java-version: '21'
       - name: Install required dependencies
         run: |
-          sudo apt install meson gperf
+          sudo apt install meson gperf nasm ninja-build pkg-config
+      - name: Install Rust toolchains
+        run: |
+          # the toolchains pinned by the Rust bundle and by Nova, with their Android targets
+          for dir in TMessagesProj/jni/rust-bundle TMessagesProj/jni/twidget/nova; do
+            (cd "${dir}" && rustup toolchain install && rustup target add aarch64-linux-android armv7-linux-androideabi)
+          done
       - name: Install android-gcc-cross
         if: matrix.target == 'gcc'
         run: |
