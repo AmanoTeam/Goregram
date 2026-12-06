@@ -20,10 +20,19 @@ export BORINGSSL_SOURCE_DIR="$APP_DIRECTORY/libressl"
 
 cd "$APP_DIRECTORY"
 
-# TDLib links with --icf=safe, which GNU linkers do not have (the gcc CI build).
-if ! patch --dry-run --reverse --force -s -d td -p1 < patches/tdlib/icf.patch >/dev/null 2>&1; then
-    patch --forward -d td -p1 < patches/tdlib/icf.patch
-fi
+# Patches to submodules, applied once:
+# - tdlib links with --icf=safe, which GNU linkers do not have (the gcc CI build)
+# - WebRTC calls an OpenSSL function LibreSSL lacks
+apply_patch() {
+    local dir="$1" patch_file="$2"
+    if ! patch --dry-run --reverse --force -s -d "$dir" -p1 < "$patch_file" >/dev/null 2>&1; then
+        patch --forward -d "$dir" -p1 < "$patch_file"
+    fi
+}
+apply_patch td patches/tdlib/icf.patch
+for p in patches/webrtc/*.patch; do
+    apply_patch voip/webrtc "$p"
+done
 
 # script, then the archives it produces (all must exist for the step to be skipped)
 steps=(

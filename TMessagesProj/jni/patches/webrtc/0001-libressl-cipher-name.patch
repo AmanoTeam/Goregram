@@ -1,0 +1,17 @@
+diff --git a/rtc_base/openssl_stream_adapter.cc b/rtc_base/openssl_stream_adapter.cc
+index 57effb34f3..afd0973fe9 100644
+--- a/rtc_base/openssl_stream_adapter.cc
++++ b/rtc_base/openssl_stream_adapter.cc
+@@ -382,7 +382,12 @@ std::optional<absl::string_view> OpenSSLStreamAdapter::GetTlsCipherSuiteName()
+   }
+ 
+   const SSL_CIPHER* current_cipher = SSL_get_current_cipher(ssl_);
++#ifdef LIBRESSL_VERSION_NUMBER
++  // LibreSSL has no RFC (standard) cipher names; its own name is the closest
++  return SSL_CIPHER_get_name(current_cipher);
++#else
+   return SSL_CIPHER_standard_name(current_cipher);
++#endif
+ }
+ 
+ bool OpenSSLStreamAdapter::GetSslCipherSuite(int* cipher_suite) const {
