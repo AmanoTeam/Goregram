@@ -381,10 +381,11 @@ public class GiftRecipientSheet extends BottomSheetWithRecyclerListView implemen
         contactsLetters.addAll(ContactsController.getInstance(currentAccount).sortedUsersSectionsArray);
         hints.addAll(MediaDataController.getInstance(currentAccount).hints);
         if (!stars && multiSelect == null && transfer == null) {
-            BoostRepository.loadGiftOptions(currentAccount, null, options -> {
+            // [TF][KILL] no Play Billing: no premium gift payment options
+            /*BoostRepository.loadGiftOptions(currentAccount, null, options -> {
                 paymentOptions.clear();
                 paymentOptions.addAll(options);
-            });
+            });*/
             StarsController.getInstance(currentAccount).loadStarGifts();
         }
         created = true;

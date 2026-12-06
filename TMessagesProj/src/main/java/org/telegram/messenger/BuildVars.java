@@ -39,7 +39,7 @@ public class BuildVars {
 
     // works only on official app ids, disable on your forks
     public static boolean SUPPORTS_PASSKEYS = true;
-    public static boolean SUPPORTS_FPNV = true;
+    public static boolean SUPPORTS_FPNV = false; // [TF][KILL] Firebase phone number verification
 
     static {
         if (ApplicationLoader.applicationContext != null) {
